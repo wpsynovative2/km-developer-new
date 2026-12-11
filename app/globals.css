@@ -1,26 +1,186 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  KM Developers palette
+  - Olive is KM's own brand green (theme colour #43461a family).
+  - Copper comes from the founders' artwork and the old site's gradient.
+  - Cream, sand and peach follow the warm reference layout.
+*/
+@theme {
+  --color-cream: #fcf6ee;
+  --color-paper: #fffdf9;
+  --color-sand: #f6ecdf;
+  --color-peach-soft: #fbe7d6;
+  --color-peach: #f3c7a6;
+  --color-copper: #a65a24;
+  --color-copper-bright: #d98b4b;
+  --color-olive: #4a5728;
+  --color-olive-dark: #3b4620;
+  --color-olive-deep: #2f3a1c;
+  --color-olive-soft: #e4e8d4;
+  --color-sage: #9aa77a;
+  --color-ink: #2a2620;
+  --color-muted: #665d52;
+  --color-line: #e8dccb;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-young-serif), Georgia, serif;
+  --font-script: var(--font-caveat), "Segoe Script", cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Organic frames, drawn from the reference's hand-cut photo shapes. */
+@utility blob-a {
+  border-radius: 58% 42% 46% 54% / 50% 58% 42% 50%;
+}
+@utility blob-b {
+  border-radius: 42% 58% 62% 38% / 46% 40% 60% 54%;
+}
+@utility blob-c {
+  border-radius: 63% 37% 41% 59% / 57% 46% 54% 43%;
+}
+@utility blob-d {
+  border-radius: 46% 54% 35% 65% / 62% 38% 62% 38%;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-peach);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-copper);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+
+  /* Keep the page still while the enquiry dialog is open. */
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* reCAPTCHA v3: the badge is hidden because the forms carry Google's notice. */
+.grecaptcha-badge {
+  visibility: hidden;
+}
+
+/* ---------- Hero entrance: the one orchestrated moment on the page ---------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-rise {
+  animation: rise 0.9s var(--ease-out-soft) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 150ms);
+}
+
+.hero-settle {
+  animation: settle 1.2s var(--ease-out-soft) 0.35s both;
+}
+
+.roof-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.6s var(--ease-out-soft) 0.6s forwards;
+}
+
+/* Enquiry dialog */
+dialog.enquiry::backdrop {
+  background: rgb(47 58 28 / 0.55);
+  backdrop-filter: blur(3px);
+}
+
+dialog.enquiry[open] {
+  animation: settle 0.45s var(--ease-out-soft);
+}
+
+dialog.lightbox::backdrop {
+  background: rgb(26 30 16 / 0.92);
+}
+
+/* Horizontal rails */
+.rail {
+  scrollbar-width: none;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-rise,
+  .hero-settle,
+  dialog.enquiry[open] {
+    animation: none;
+  }
+  .roof-draw path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
