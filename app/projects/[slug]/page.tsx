@@ -4,14 +4,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EnquireButton } from "@/components/enquiry/enquiry-provider";
 import { Gallery } from "@/components/gallery";
+import { JsonLd } from "@/components/json-ld";
 import { ProjectCard, StatusChip } from "@/components/project-card";
 import { Roofline, Sprig, Wash } from "@/components/decor";
 import { ChevronRight, MapPin, Phone, WhatsApp } from "@/components/icons";
 import { ServicesGrid } from "@/components/sections/projects";
 import { Container, Eyebrow, SectionHeading, buttonClass } from "@/components/ui";
 import { copy } from "@/lib/copy";
-import { mapEmbedSrc, primaryPhone, siteUrl, telHref, whatsappHref } from "@/lib/contact";
+import { mapEmbedSrc, primaryPhone, telHref, whatsappHref } from "@/lib/contact";
 import { getProject, isPortrait, projects, relatedProjects, statusLabel } from "@/lib/projects";
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 // Every project page is fully static. This also makes an unknown slug render
@@ -28,18 +30,24 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   const project = getProject(slug);
   if (!project) return {};
   const title = `${project.name}, ${project.location}`;
-  return {
+  // "Bhayandar (West)" → "Bhayandar West", the way people type it.
+  const place = project.location.replace(/[()]/g, "");
+  // Completed projects open with a line too short for a search snippet, so add the next one.
+  const [first, second] = project.description;
+  const description = second && first.length < 80 ? `${first} ${second}` : first;
+  return pageMetadata({
     title,
-    description: project.description[0],
-    alternates: { canonical: `/projects/${project.slug}` },
-    openGraph: {
-      title: `${title} | KM Developers`,
-      description: project.description[0],
-      url: `/projects/${project.slug}`,
-      images: [{ url: project.image, alt: project.name }],
-    },
-    twitter: { card: "summary_large_image", images: [project.image] },
-  };
+    description,
+    path: `/projects/${project.slug}`,
+    image: { url: project.image, alt: title },
+    keywords: [
+      project.name,
+      `${project.name} ${place}`,
+      `${project.name} ${site.name}`,
+      `${site.name} ${place}`,
+      `${project.status === "ongoing" ? "new" : "completed"} projects in ${place}`,
+    ],
+  });
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
@@ -57,22 +65,15 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
     { label: "Developer", value: project.developer ?? site.name },
   ];
 
-  const breadcrumbs = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-      { "@type": "ListItem", position: 2, name: "Projects", item: `${siteUrl}/#projects` },
-      { "@type": "ListItem", position: 3, name: project.name, item: `${siteUrl}/projects/${project.slug}` },
-    ],
-  };
+  const breadcrumbs = breadcrumbSchema([
+    { name: "Home", path: "" },
+    { name: "Projects", path: "/#projects" },
+    { name: project.name, path: `/projects/${project.slug}` },
+  ]);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={breadcrumbs} />
 
       {/* Introduction */}
       <section aria-labelledby="project-title" className="relative overflow-hidden pt-6 pb-20 lg:pb-28">

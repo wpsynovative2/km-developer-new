@@ -15,6 +15,7 @@ export const copy = {
   team: {
     title: "Leadership",
     text: "KM Developers is led by the Kadam and Mehta families, whose partnership since 2009 has shaped every home we build.",
+    partnersTitle: "The partners of KM Developers",
   },
   connect: {
     title: "Let's build what comes next, together",

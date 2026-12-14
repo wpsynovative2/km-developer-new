@@ -3,12 +3,15 @@ import { Hero } from "@/components/sections/hero";
 import { Contact, Team, Testimonials } from "@/components/sections/people";
 import { Landmarks, Presence, Projects, Services } from "@/components/sections/projects";
 import { Approach, Innovation, Journey } from "@/components/sections/story";
+import { JsonLd } from "@/components/json-ld";
 import { siteUrl } from "@/lib/contact";
+import { partners } from "@/lib/partners";
+import { organizationId, personSchema } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 const organization = {
-  "@context": "https://schema.org",
   "@type": "RealEstateAgent",
+  "@id": organizationId,
   name: site.name,
   slogan: site.tagline,
   description: site.heroSubtitle,
@@ -27,15 +30,22 @@ const organization = {
     addressCountry: "IN",
   },
   areaServed: ["Boisar", "Naigaon", "Mira-Bhayandar", "Mumbai"],
+  member: partners.map(personSchema),
+};
+
+const website = {
+  "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
+  name: site.name,
+  url: siteUrl,
+  inLanguage: "en-IN",
+  publisher: { "@id": organizationId },
 };
 
 export default function HomePage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={{ "@context": "https://schema.org", "@graph": [organization, website] }} />
       <Hero />
       <About />
       <Milestones />

@@ -2,9 +2,11 @@ import Image from "next/image";
 import { EnquiryForm } from "@/components/enquiry/enquiry-form";
 import { Roofline, Sprig } from "@/components/decor";
 import { Home, Mail, MapPin, Phone, Quote, WhatsApp } from "@/components/icons";
+import { PartnerCard } from "@/components/partner-card";
 import { Container, Eyebrow, SectionHeading } from "@/components/ui";
 import { copy } from "@/lib/copy";
 import { mailHref, officeMapHref, primaryPhone, telHref, whatsappHref } from "@/lib/contact";
+import { partners } from "@/lib/partners";
 import { site } from "@/lib/site";
 import { sentenceCase } from "@/lib/text";
 
@@ -18,7 +20,7 @@ export function Team() {
           <Sprig className="absolute bottom-6 -left-4 z-10 w-16 -rotate-6 text-sage sm:-left-12 sm:w-20" />
           <Image
             src={f.image}
-            alt="The founders of KM Developers from the Kadam and Mehta families"
+            alt="Sunilkumar Mehta, Ganeshlal V. Mehta and Ashish Ramakant Kadam, partners of KM Developers"
             width={900}
             height={1248}
             sizes="(min-width: 1024px) 34vw, 80vw"
@@ -47,6 +49,17 @@ export function Team() {
             </figcaption>
           </figure>
         </div>
+      </Container>
+
+      <Container className="mt-20 lg:mt-28">
+        <h3 className="text-3xl sm:text-4xl">{copy.team.partnersTitle}</h3>
+        <ul className="mt-10 grid gap-6 lg:grid-cols-2">
+          {partners.map((p) => (
+            <li key={p.slug}>
+              <PartnerCard partner={p} />
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );

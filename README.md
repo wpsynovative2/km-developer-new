@@ -1,6 +1,6 @@
 # KM Developers website
 
-Marketing site for KM Developers (kmdevelopers.com): the home page, plus one page for each of the 21 projects.
+Marketing site for KM Developers (kmdevelopers.com): the home page, plus one page for each of the 21 projects and each of the 4 partners.
 
 Built with Next.js 16 (App Router, Cache Components), TypeScript and Tailwind CSS 4. Every page is prerendered as static HTML. The only server code is `POST /api/enquiry`, which checks reCAPTCHA and forwards enquiries to a Google Apps Script.
 
@@ -19,10 +19,13 @@ npm run build && npm start   # production build
 | --- | --- |
 | `lib/site.ts` | All home-page copy: hero, about, stats, journey, services, trust, founders, testimonials, contact details, disclaimer |
 | `lib/projects.ts` | The project portfolio (name, location, market, status, image, gallery, description) and helpers |
+| `lib/partners.ts` | The partners, in order of rank: name, role, photo, profile text, quote and search description |
+| `lib/seo.ts` | Shared page metadata (title, description, keywords, social cards) and structured data |
 | `lib/copy.ts` | Section intros and calls to action not covered by `site.ts` |
 | `lib/contact.ts` | Phone, WhatsApp and map links; Indian mobile number check |
 | `components/sections/` | Home-page sections, in page order in `app/page.tsx` |
 | `app/projects/[slug]/page.tsx` | Project detail page (prerendered for every project) |
+| `app/partners/[slug]/page.tsx` | Partner profile page (prerendered for every partner) |
 | `app/api/enquiry/route.ts` | Enquiry endpoint |
 | `google-apps-script/Code.gs` | Apps Script that saves enquiries to a Google Sheet and emails the team |
 | `public/images/` | Every image from the original site, at the same paths |

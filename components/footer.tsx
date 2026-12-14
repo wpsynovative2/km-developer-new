@@ -5,6 +5,7 @@ import { Mail, MapPin, Phone } from "@/components/icons";
 import { Container } from "@/components/ui";
 import { copy } from "@/lib/copy";
 import { mailHref, officeMapHref, primaryPhone, telHref } from "@/lib/contact";
+import { partners } from "@/lib/partners";
 import { ongoingProjects } from "@/lib/projects";
 import { site } from "@/lib/site";
 import { navHref, navItems } from "@/lib/nav";
@@ -71,7 +72,20 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 border-t border-cream/15 pt-8">
+        <div className="mt-14 flex flex-col gap-x-8 gap-y-3 text-[0.95rem] sm:flex-row sm:flex-wrap sm:items-baseline">
+          <h2 className="font-script text-2xl font-semibold text-peach">Our partners</h2>
+          <ul className="flex flex-col gap-x-8 gap-y-2 sm:flex-row sm:flex-wrap">
+            {partners.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/partners/${p.slug}`} className="transition-colors hover:text-cream">
+                  {p.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-10 border-t border-cream/15 pt-8">
           <p className="max-w-5xl text-xs leading-relaxed text-cream/55">{site.disclaimer}</p>
           <p className="mt-5 text-sm text-cream/70">© KM Developers. All rights reserved.</p>
         </div>

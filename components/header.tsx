@@ -108,7 +108,7 @@ export function Header() {
             <Phone className="size-4" />
             {primaryPhone}
           </a>
-          <EnquireButton source="Header" className={buttonClass("primary", "hidden min-h-11 px-5 sm:inline-flex")}>
+          <EnquireButton source="Header" className={buttonClass("primary", "min-h-11 px-5 max-sm:hidden")}>
             Enquire now
           </EnquireButton>
           <button
