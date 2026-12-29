@@ -19,6 +19,12 @@ function Stroke({ children, ...props }: IconProps) {
   );
 }
 
+export const Play = (p: IconProps) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...p}>
+    <path d="M7 5.2c0-1 1.1-1.6 2-1.1l10.2 6.8c.8.5.8 1.7 0 2.2L9 19.9c-.9.5-2-.1-2-1.1z" />
+  </svg>
+);
+
 export const ArrowRight = (p: IconProps) => (
   <Stroke {...p}>
     <path d="M5 12h14M13 6l6 6-6 6" />

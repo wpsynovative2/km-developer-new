@@ -1,5 +1,11 @@
 // Section copy that lived in the old site's markup rather than its data file.
 export const copy = {
+  profile: {
+    eyebrow: "Company profile",
+    title: "Watch our story",
+    text: "Our journey since 2009, the places we build in and the people behind KM Developers, in eight minutes.",
+    videoLabel: "the KM Developers company profile video",
+  },
   portfolio: {
     title: "Project portfolio",
     text: "From our roots in Mira-Bhayandar to growing addresses in Naigaon, Boisar and Mumbai, every KM Developers project is a promise delivered and another family beginning life in a home of their own.",

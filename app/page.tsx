@@ -1,4 +1,4 @@
-import { About, Milestones } from "@/components/sections/about";
+import { About, Milestones, Profile } from "@/components/sections/about";
 import { Hero } from "@/components/sections/hero";
 import { Contact, Team, Testimonials } from "@/components/sections/people";
 import { Landmarks, Presence, Projects, Services } from "@/components/sections/projects";
@@ -48,6 +48,7 @@ export default function HomePage() {
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [organization, website] }} />
       <Hero />
       <About />
+      <Profile />
       <Milestones />
       <Projects />
       <Landmarks />

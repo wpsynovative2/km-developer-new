@@ -3,7 +3,9 @@ import Link from "next/link";
 import { CountUp } from "@/components/count-up";
 import { Sprig, Wash } from "@/components/decor";
 import { ArrowRight, Clock, Home, MapPin } from "@/components/icons";
+import { ProfileVideo } from "@/components/profile-video";
 import { Container, Eyebrow, buttonClass } from "@/components/ui";
+import { copy } from "@/lib/copy";
 import { site } from "@/lib/site";
 import { sentenceCase } from "@/lib/text";
 
@@ -47,6 +49,26 @@ export function About() {
             Meet the founders
             <ArrowRight className="size-4.5" />
           </Link>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+export function Profile() {
+  const p = copy.profile;
+  return (
+    <section id="profile" aria-labelledby="profile-title" className="relative overflow-hidden bg-olive-deep py-24 text-cream lg:py-32">
+      <Container className="relative">
+        <div className="mx-auto max-w-2xl text-center">
+          <Eyebrow tone="peach">{p.eyebrow}</Eyebrow>
+          <h2 id="profile-title" className="mt-3 text-[2.15rem] sm:text-5xl">
+            {p.title}
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl text-cream/80">{p.text}</p>
+        </div>
+        <div className="mx-auto mt-12 max-w-5xl">
+          <ProfileVideo src="/videos/company-profile.mp4" poster="/videos/company-profile-poster.jpg" label={p.videoLabel} />
         </div>
       </Container>
     </section>
